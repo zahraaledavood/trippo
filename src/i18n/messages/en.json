@@ -1,0 +1,89 @@
+{
+  "common": {
+    "brand": "Trippo",
+    "login": "Log in or Sign up",
+    "search": "Search",
+    "loading": "Loading...",
+    "currency": "Toman",
+    "passenger": "Passenger",
+    "passengers": "Passengers",
+    "version": "Beta version"
+  },
+  "navigation": {
+    "search": "Search trips",
+    "budget": "Trip budget",
+    "myTrips": "My trips"
+  },
+  "home": {
+    "title": "Plan your trip, know your budget",
+    "description": "Compare trains, buses, flights, private cars and accommodation to see your total trip cost before booking.",
+    "searchTitle": "Where are you going?",
+    "origin": "From",
+    "destination": "To",
+    "originPlaceholder": "Departure city",
+    "destinationPlaceholder": "Destination city",
+    "departureDate": "Departure date",
+    "selectDate": "Select date",
+    "popularRoutes": "Popular routes",
+    "howItWorks": "From search to budget in three steps",
+    "steps": [
+      {
+        "title": "Choose your route",
+        "description": "Enter your departure city, destination and travel date."
+      },
+      {
+        "title": "Compare your options",
+        "description": "Compare transportation and accommodation prices side by side."
+      },
+      {
+        "title": "Build your trip budget",
+        "description": "Choose an option from each category and see your total trip cost."
+      }
+    ],
+    "popularRoutesList": [
+      "Tehran → Shiraz",
+      "Tehran → Mashhad",
+      "Tehran → Isfahan",
+      "Tehran → Tabriz",
+      "Tehran → Kish"
+    ]
+  },
+  "transport": {
+    "all": "All",
+    "flight": "Flight",
+    "train": "Train",
+    "bus": "Bus",
+    "car": "Private car",
+    "accommodation": "Accommodation"
+  },
+  "results": {
+    "editSearch": "Edit search",
+    "optionsCount": "{count} options for {origin} to {destination}",
+    "sampleData": "Sample data for the initial version",
+    "priceFor": "Price for {count} travelers",
+    "duration": "Duration",
+    "addToBudget": "Add to budget",
+    "inBudget": "In budget",
+    "noAccommodation": "No accommodation added yet."
+  },
+  "budget": {
+    "title": "Trip budget",
+    "transport": "Transportation",
+    "accommodation": "Accommodation",
+    "total": "Total",
+    "save": "Save trip budget",
+    "empty": "No options selected yet.",
+    "saved": "Trip budget saved.",
+    "storageNote": "Your budget is saved in this browser only. No booking is made."
+  },
+  "search": {
+    "cityPlaceholder": "City name",
+    "noResults": "No city found",
+    "missingCities": "Choose an origin and a destination from the list",
+    "sameCity": "Origin and destination must be different",
+    "invalidRoute": "Invalid route"
+  },
+  "footer": {
+    "disclaimer": "Prices are collected from provider websites and may change. Booking is not available in this version."
+  }
+}

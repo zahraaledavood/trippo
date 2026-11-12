@@ -1,26 +1,88 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   Trippo Design System
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --brand: #f6b93b;
+  --brand-strong: #e5a21f;
+
+  /* Accent */
+  --info: #2f6fed;
+
+  /* Text */
+  --ink: #1e2430;
+  --muted: #6b7280;
+
+  /* Surfaces */
+  --surface: #ffffff;
+  --background: #f7f7f8;
+
+  /* Borders */
+  --line: #e5e7eb;
+
+  /* Shape */
+  --radius-card: 16px;
+  --radius-button: 10px;
+
+  /* Shadows */
+  --shadow-card: 0 8px 24px rgb(30 36 48 / 6%);
 }
 
+/* Tailwind CSS v4 theme */
 @theme inline {
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-info: var(--info);
+
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+
+  --color-surface: var(--surface);
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-line: var(--line);
+
+  --radius-card: var(--radius-card);
+  --radius-button: var(--radius-button);
+
+  --font-sans: var(--font-vazirmatn);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========================================
+   Base Styles
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
 }
 
 body {
+  min-height: 100vh;
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-vazirmatn), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }

@@ -1,0 +1,136 @@
+"use client";
+
+import { useMemo, useId, useState } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { getProvinceName } from "@/data/provinces";
+import { searchCities } from "@/features/search/utils/search-cities";
+import type { City } from "@/features/types/city";
+
+type CityAutocompleteProps = {
+  label: string;
+  placeholder?: string;
+  icon?: ReactNode;
+  value: City | null;
+  onChange: (city: City | null) => void;
+};
+
+export function CityAutocomplete({
+  label,
+  placeholder,
+  icon,
+  value,
+  onChange,
+}: CityAutocompleteProps) {
+  const t = useTranslations("search");
+  const listboxId = useId();
+  const [query, setQuery] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const suggestions = useMemo(() => searchCities(query), [query]);
+  const hasQuery = query.trim() !== "";
+  const hasResults = suggestions.length > 0;
+  const showList = isOpen && hasQuery && hasResults;
+  const showEmpty = isOpen && hasQuery && !hasResults;
+
+  function select(city: City) {
+    onChange(city);
+    setQuery("");
+    setIsOpen(false);
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Escape") {
+      setIsOpen(false);
+      return;
+    }
+    if (!hasResults) return;
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (!showList) setIsOpen(true);
+      else setActiveIndex((index) => (index + 1) % suggestions.length);
+    } else if (event.key === "ArrowUp" && showList) {
+      event.preventDefault();
+      setActiveIndex(
+        (index) => (index - 1 + suggestions.length) % suggestions.length,
+      );
+    } else if (event.key === "Enter" && showList) {
+      event.preventDefault(); // فرم ارسال نشود
+      const city = suggestions[activeIndex];
+      if (city) select(city);
+    }
+  }
+
+  return (
+    <div className="relative">
+            <label className="flex items-center gap-3 rounded-xl border border-line p-3 focus-within:ring-2 focus-within:ring-ink">
+        {icon}
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs text-muted">{label}</span>
+          <input
+            role="combobox"
+            aria-expanded={showList}
+            aria-controls={listboxId}
+            aria-autocomplete="list"
+            aria-activedescendant={
+              showList ? `${listboxId}-${activeIndex}` : undefined
+            }
+            autoComplete="off"
+            className="w-full bg-transparent text-sm outline-none placeholder:text-muted"
+            value={value?.name ?? query}
+            placeholder={placeholder ?? t("cityPlaceholder")}
+            onFocus={(event) => event.currentTarget.select()}
+            onBlur={() => setIsOpen(false)}
+            onKeyDown={handleKeyDown}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActiveIndex(0);
+              setIsOpen(true);
+              if (value) onChange(null);
+            }}
+          />
+        </span>
+      </label>
+
+      {showList && (
+        <ul
+          id={listboxId}
+          role="listbox"
+          aria-label={label}
+          onMouseDown={(event) => event.preventDefault()}
+          className="absolute inset-x-0 top-full z-10 mt-1 overflow-hidden rounded-xl border border-line bg-white py-1 shadow-lg"
+        >
+          {suggestions.map((city, index) => (
+            <li
+              key={city.id}
+              id={`${listboxId}-${index}`}
+              role="option"
+              aria-selected={index === activeIndex}
+              onClick={() => select(city)}
+              onMouseEnter={() => setActiveIndex(index)}
+              className={`flex cursor-pointer items-baseline justify-between gap-3 px-4 py-2 ${
+                index === activeIndex ? "bg-brand/20" : ""
+              }`}
+            >
+              <span className="font-medium text-ink">{city.name}</span>
+              <span className="text-sm text-ink/70">
+                {getProvinceName(city.provinceId)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {showEmpty && (
+        <p
+          role="status"
+          className="absolute inset-x-0 top-full z-10 mt-1 rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink/70 shadow-lg"
+        >
+          {t("noResults")}
+        </p>
+      )}
+    </div>
+  );
+}
