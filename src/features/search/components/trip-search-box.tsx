@@ -2,19 +2,27 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { CalendarDays, MapPin, Search, Users } from "lucide-react";
+import { MapPin, Search, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CityAutocomplete } from "@/features/search/components/city-autocomplete";
+import { DatePicker } from "@/features/search/components/date-picker";
 import { POPULAR_ROUTES } from "@/features/search/data/popular-routes";
 import type { City } from "@/features/types/city";
 import { useRouter } from "@/i18n/navigation";
+import { addDays } from "@/lib/date/jalaali";
+import { useTehranToday } from "@/lib/date/use-tehran-today";
 
 export function TripSearchBox() {
   const t = useTranslations();
   const router = useRouter();
   const [origin, setOrigin] = useState<City | null>(null);
   const [destination, setDestination] = useState<City | null>(null);
+  const [pickedDate, setPickedDate] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const today = useTehranToday();
+  // Until the user picks a date, the default is tomorrow.
+  const date = pickedDate ?? (today ? addDays(today, 1) : null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -31,7 +39,7 @@ export function TripSearchBox() {
     setError(null);
     router.push({
       pathname: "/search",
-      query: { from: origin.id, to: destination.id },
+      query: { from: origin.id, to: destination.id, ...(date && { date }) },
     });
   }
 
@@ -58,18 +66,12 @@ export function TripSearchBox() {
           onChange={setDestination}
         />
 
-        <label className="flex items-center gap-3 rounded-xl border border-line p-3">
-          <CalendarDays className="shrink-0 text-muted" size={19} />
-          <span className="min-w-0 flex-1">
-            <span className="block text-xs text-muted">
-              {t("home.departureDate")}
-            </span>
-            <input
-              className="w-full bg-transparent text-sm outline-none"
-              placeholder={t("home.selectDate")}
-            />
-          </span>
-        </label>
+        <DatePicker
+          label={t("home.departureDate")}
+          value={date}
+          min={today}
+          onChange={setPickedDate}
+        />
 
         <label className="flex items-center gap-3 rounded-xl border border-line p-3">
           <Users className="shrink-0 text-muted" size={19} />

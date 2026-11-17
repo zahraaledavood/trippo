@@ -42,6 +42,13 @@ export async function listMcpTools(name: McpServerName) {
   return tools;
 }
 
+export class McpToolError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "McpToolError";
+  }
+}
+
 export async function callMcpTool(
   name: McpServerName,
   tool: string,
@@ -49,8 +56,29 @@ export async function callMcpTool(
 ) {
   const client = await getMcpClient(name);
   return client.callTool({ name: tool, arguments: args }, undefined, {
-    timeout: 30_000,
+    timeout: 60_000,
   });
-  
+}
+
+/** Calls a tool and returns its JSON text payload, parsed but not validated. */
+export async function callMcpJson(
+  name: McpServerName,
+  tool: string,
+  args: Record<string, unknown>,
+): Promise<unknown> {
+  const result = await callMcpTool(name, tool, args);
+  const content = result.content as
+    | Array<{ type: string; text?: string }>
+    | undefined;
+  const text = content?.[0]?.type === "text" ? content[0].text : undefined;
+
+  if (result.isError || text === undefined) {
+    throw new McpToolError(`${tool} failed: ${text ?? "empty response"}`);
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new McpToolError(`${tool} returned non-JSON: ${text.slice(0, 200)}`);
+  }
 }
 

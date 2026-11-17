@@ -81,9 +81,45 @@
     "noResults": "شهری پیدا نشد",
     "missingCities": "مبدأ و مقصد را از فهرست انتخاب کن",
     "sameCity": "مبدأ و مقصد نباید یکی باشند",
-    "invalidRoute": "مسیر نامعتبر است"
+    "invalidRoute": "مسیر نامعتبر است",
+    "busesTitle": "اتوبوس",
+    "loading": "در حال دریافت نتایج…",
+    "loadError": "دریافت نتایج ممکن نشد. کمی بعد دوباره امتحان کن.",
+    "noBuses": "برای این مسیر اتوبوسی پیدا نشد.",
+    "priceUnknown": "قیمت نامشخص",
+    "toman": "تومان",
+    "perSeat": "برای هر صندلی",
+    "popularCities": "شهرهای پرطرفدار",
+    "resultsTitle": "سفر از {origin} به {destination}",
+    "travelDate": "تاریخ سفر",
+    "editSearch": "ویرایش جستجو",
+    "updating": "در حال به‌روزرسانی…",
+    "busCount": "{count, number} گزینه اتوبوس",
+    "seatsLeft": "{count, number} صندلی خالی",
+    "basisPerSeat": "قیمت هر صندلی",
+    "basisPerAdult": "قیمت هر نفر",
+    "basisPerVehicle": "قیمت کل خودرو",
+    "durationHours": "{count, number} ساعت",
+    "durationMinutes": "{count, number} دقیقه",
+    "durationBoth": "{hours, number} ساعت و {minutes, number} دقیقه",
+    "addToBudget": "افزودن به بودجه",
+    "inBudget": "در بودجه",
+    "budgetTitle": "بودجه سفر",
+    "budgetTransport": "حمل‌ونقل",
+    "budgetLodging": "اقامت",
+    "budgetPickTransport": "یک گزینه حمل‌ونقل انتخاب کن.",
+    "budgetNoLodging": "هنوز اقامتی اضافه نشده.",
+    "budgetTotal": "جمع کل",
+    "budgetRemove": "حذف از بودجه",
+    "budgetView": "مشاهده بودجه",
+    "budgetNote": "رزرو انجام نمی‌شود. قیمت‌ها ممکن است تغییر کنند."
   },
-
+  "datePicker": {
+    "loading": "…",
+    "dialogLabel": "انتخاب تاریخ",
+    "prevMonth": "ماه قبل",
+    "nextMonth": "ماه بعد"
+  },
   "footer": {
     "disclaimer": "قیمت‌ها از سایت‌های اروئه‌دهنده خوانده می‌شود و ممکن است تغییر کند. رزرو در این نسخه انجام نمی‌شود."
   }

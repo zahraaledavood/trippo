@@ -86,3 +86,26 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+/* Budget slip: prints out of a slot once, then settles with a small tilt. */
+.slip {
+  transform: rotate(-2deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slip {
+    animation: slip-print 1.2s cubic-bezier(0.22, 0.8, 0.24, 1) 0.15s both;
+  }
+}
+
+@keyframes slip-print {
+  0% {
+    transform: translateY(-104%) rotate(0deg);
+  }
+  72% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+}

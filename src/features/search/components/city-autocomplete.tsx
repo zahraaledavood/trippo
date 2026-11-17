@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { getProvinceName } from "@/data/provinces";
+import { POPULAR_CITIES } from "@/features/search/data/popular-cities";
 import { searchCities } from "@/features/search/utils/search-cities";
 import type { City } from "@/features/types/city";
 
@@ -28,11 +29,13 @@ export function CityAutocomplete({
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const suggestions = useMemo(() => searchCities(query), [query]);
   const hasQuery = query.trim() !== "";
-  const hasResults = suggestions.length > 0;
-  const showList = isOpen && hasQuery && hasResults;
-  const showEmpty = isOpen && hasQuery && !hasResults;
+  const searchResults = useMemo(() => searchCities(query), [query]);
+  // Empty field: show popular cities. Typed text: show search results.
+  const items = hasQuery ? searchResults : POPULAR_CITIES;
+  const hasItems = items.length > 0;
+  const showList = isOpen && hasItems;
+  const showEmpty = isOpen && hasQuery && !hasItems;
 
   function select(city: City) {
     onChange(city);
@@ -45,27 +48,25 @@ export function CityAutocomplete({
       setIsOpen(false);
       return;
     }
-    if (!hasResults) return;
+    if (!hasItems) return;
 
     if (event.key === "ArrowDown") {
       event.preventDefault();
       if (!showList) setIsOpen(true);
-      else setActiveIndex((index) => (index + 1) % suggestions.length);
+      else setActiveIndex((index) => (index + 1) % items.length);
     } else if (event.key === "ArrowUp" && showList) {
       event.preventDefault();
-      setActiveIndex(
-        (index) => (index - 1 + suggestions.length) % suggestions.length,
-      );
+      setActiveIndex((index) => (index - 1 + items.length) % items.length);
     } else if (event.key === "Enter" && showList) {
       event.preventDefault(); // فرم ارسال نشود
-      const city = suggestions[activeIndex];
+      const city = items[activeIndex];
       if (city) select(city);
     }
   }
 
   return (
     <div className="relative">
-            <label className="flex items-center gap-3 rounded-xl border border-line p-3 focus-within:ring-2 focus-within:ring-ink">
+      <label className="flex items-center gap-3 rounded-xl border border-line p-3 focus-within:ring-2 focus-within:ring-ink">
         {icon}
         <span className="min-w-0 flex-1">
           <span className="block text-xs text-muted">{label}</span>
@@ -81,7 +82,11 @@ export function CityAutocomplete({
             className="w-full bg-transparent text-sm outline-none placeholder:text-muted"
             value={value?.name ?? query}
             placeholder={placeholder ?? t("cityPlaceholder")}
-            onFocus={(event) => event.currentTarget.select()}
+            onFocus={(event) => {
+              event.currentTarget.select();
+              setActiveIndex(0);
+              setIsOpen(true);
+            }}
             onBlur={() => setIsOpen(false)}
             onKeyDown={handleKeyDown}
             onChange={(event) => {
@@ -98,11 +103,19 @@ export function CityAutocomplete({
         <ul
           id={listboxId}
           role="listbox"
-          aria-label={label}
+          aria-label={hasQuery ? label : t("popularCities")}
           onMouseDown={(event) => event.preventDefault()}
-          className="absolute inset-x-0 top-full z-10 mt-1 overflow-hidden rounded-xl border border-line bg-white py-1 shadow-lg"
+          className="absolute inset-x-0 top-full z-10 mt-1 max-h-80 overflow-y-auto rounded-xl border border-line bg-white py-1 shadow-lg"
         >
-          {suggestions.map((city, index) => (
+          {!hasQuery && (
+            <li
+              role="presentation"
+              className="px-4 pb-1 pt-2 text-xs font-semibold text-muted"
+            >
+              {t("popularCities")}
+            </li>
+          )}
+          {items.map((city, index) => (
             <li
               key={city.id}
               id={`${listboxId}-${index}`}
