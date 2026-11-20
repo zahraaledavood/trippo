@@ -1,126 +1,50 @@
 "use client";
 
-import { useState } from "react";
 import type { FormEvent } from "react";
-import { MapPin, Search, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { CityAutocomplete } from "@/features/search/components/city-autocomplete";
-import { DatePicker } from "@/features/search/components/date-picker";
-import { POPULAR_ROUTES } from "@/features/search/data/popular-routes";
-import type { City } from "@/features/types/city";
-import { useRouter } from "@/i18n/navigation";
-import { addDays } from "@/lib/date/jalaali";
-import { useTehranToday } from "@/lib/date/use-tehran-today";
+import { DesktopPickers, MobilePicker } from "@/features/search/components/preference-picker";
+import { DateRangeField, RouteField, TravelersField } from "@/features/search/components/trip-fields";
+import { useTripDraft } from "@/features/search/use-trip-draft";
 
+/**
+ * Home search. The first row holds only what every trip needs (route, dates, travelers);
+ * what to include in the estimate is a quiet second row, or one sheet on phones.
+ */
 export function TripSearchBox() {
-  const t = useTranslations();
-  const router = useRouter();
-  const [origin, setOrigin] = useState<City | null>(null);
-  const [destination, setDestination] = useState<City | null>(null);
-  const [pickedDate, setPickedDate] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  const today = useTehranToday();
-  // Until the user picks a date, the default is tomorrow.
-  const date = pickedDate ?? (today ? addDays(today, 1) : null);
+  const te = useTranslations("estimate");
+  const draft = useTripDraft();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    if (!origin || !destination) {
-      setError(t("search.missingCities"));
-      return;
-    }
-    if (origin.id === destination.id) {
-      setError(t("search.sameCity"));
-      return;
-    }
-
-    setError(null);
-    router.push({
-      pathname: "/search",
-      query: { from: origin.id, to: destination.id, ...(date && { date }) },
-    });
+    draft.submit();
   }
 
   return (
-    <>
-      <form
-        onSubmit={handleSubmit}
-        noValidate
-        className="grid gap-3 md:grid-cols-[1.1fr_1.1fr_1fr_0.8fr_auto]"
-      >
-        <CityAutocomplete
-          label={t("home.origin")}
-          placeholder={t("home.originPlaceholder")}
-          icon={<MapPin className="shrink-0 text-muted" size={19} />}
-          value={origin}
-          onChange={setOrigin}
-        />
-
-        <CityAutocomplete
-          label={t("home.destination")}
-          placeholder={t("home.destinationPlaceholder")}
-          icon={<MapPin className="shrink-0 text-muted" size={19} />}
-          value={destination}
-          onChange={setDestination}
-        />
-
-        <DatePicker
-          label={t("home.departureDate")}
-          value={date}
-          min={today}
-          onChange={setPickedDate}
-        />
-
-        <label className="flex items-center gap-3 rounded-xl border border-line p-3">
-          <Users className="shrink-0 text-muted" size={19} />
-          <span className="min-w-0 flex-1">
-            <span className="block text-xs text-muted">
-              {t("common.passengers")}
-            </span>
-            <input
-              className="w-full bg-transparent text-sm outline-none"
-              defaultValue={`۱ ${t("common.passenger")}`}
-            />
-          </span>
-        </label>
-
+    <form role="search" onSubmit={handleSubmit} noValidate>
+      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1.5fr)_minmax(0,1fr)_auto]">
+        <div className="md:col-span-2 lg:col-span-1">
+          <RouteField draft={draft} />
+        </div>
+        <DateRangeField draft={draft} />
+        <TravelersField draft={draft} />
+        <MobilePicker draft={draft} />
         <button
           type="submit"
-          className="flex items-center justify-center gap-2 rounded-xl bg-brand px-7 py-3 text-sm font-bold text-ink transition hover:bg-brand-strong"
+          className="flex min-h-14 items-center justify-center rounded-2xl bg-brand px-9 text-lg font-extrabold text-ink transition hover:bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:ring-offset-2 md:col-span-2 lg:col-span-1 lg:min-h-[68px]"
         >
-          {t("common.search")}
-          <Search size={17} />
+          {te("form.submit")}
         </button>
-      </form>
+      </div>
 
-      {error && (
+      <div className="mt-4 hidden border-t border-line pt-3 md:block">
+        <DesktopPickers draft={draft} />
+      </div>
+
+      {draft.error && (
         <p role="alert" className="mt-3 text-sm text-red-700">
-          {error}
+          {draft.error}
         </p>
       )}
-
-      <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
-        <span className="font-semibold text-muted">
-          {t("home.popularRoutes")}:
-        </span>
-
-        {POPULAR_ROUTES.map(({ from, to }) => (
-          <button
-            key={`${from.id}-${to.id}`}
-            type="button"
-            onClick={() => {
-              setOrigin(from);
-              setDestination(to);
-              setError(null);
-            }}
-            className="rounded-full bg-gray-50 px-3 py-2 text-ink transition hover:bg-amber-100"
-          >
-            {from.name} ← {to.name}
-          </button>
-        ))}
-      </div>
-    </>
+    </form>
   );
 }

@@ -1,10 +1,22 @@
 import "server-only";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
-// allowed list, not from user
+/**
+ * Allowed MCP servers (never taken from user input), from github.com/sepehr071/iran-mcp.
+ * Versions are pinned: these servers wrap undocumented site APIs and their output shape can
+ * change between releases. Bump a version only after checking the adapter in `src/mcp/<server>/`.
+ *
+ * The sites block or time out requests from outside Iran. Each server reads its own proxy
+ * variable (`proxyEnv`); `IRAN_MCP_PROXY` sets the same proxy for all of them.
+ */
 export const MCP_SERVERS = {
-  mrbilit: { command: "uvx", args: ["mrbilit-mcp"] },
+  mrbilit: { command: "uvx", args: ["mrbilit-mcp@0.5.2"], proxyEnv: "MRBILIT_MCP_PROXY" },
+  alibaba: { command: "uvx", args: ["alibaba-ir-mcp@0.2.1"], proxyEnv: "ALIBABA_IR_MCP_PROXY" },
+  jabama: { command: "uvx", args: ["jabama-mcp@0.5.2"], proxyEnv: "JABAMA_MCP_PROXY" },
+  otaghak: { command: "uvx", args: ["otaghak-mcp@0.4.2"], proxyEnv: "OTAGHAK_MCP_PROXY" },
+  snapp: { command: "uvx", args: ["snapp-mcp@0.4.2"], proxyEnv: "SNAPP_MCP_PROXY" },
+  tiwall: { command: "uvx", args: ["tiwall-mcp@0.1.2"], proxyEnv: "TIWALL_MCP_PROXY" },
 } as const;
 
 export type McpServerName = keyof typeof MCP_SERVERS;
@@ -15,12 +27,16 @@ const globalForMcp = globalThis as typeof globalThis & {
 const connections = (globalForMcp.mcpConnections ??= new Map());
 
 async function connect(name: McpServerName): Promise<Client> {
-  const { command, args } = MCP_SERVERS[name];
+  const { command, args, proxyEnv } = MCP_SERVERS[name];
 
   const client = new Client({ name: "trippo", version: "0.1.0" });
-  client.onclose = () => connections.delete(name); // for next request after connection 
+  client.onclose = () => connections.delete(name); // for next request after connection
 
-  await client.connect(new StdioClientTransport({ command, args: [...args] }));
+  // The SDK passes only a minimal environment to child processes, so hand the proxy over.
+  const proxy = process.env[proxyEnv] ?? process.env.IRAN_MCP_PROXY;
+  const env = { ...getDefaultEnvironment(), ...(proxy ? { [proxyEnv]: proxy } : {}) };
+
+  await client.connect(new StdioClientTransport({ command, args: [...args], env }));
   return client;
 }
 

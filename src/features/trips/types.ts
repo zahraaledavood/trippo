@@ -20,5 +20,5 @@ export type TripOption = {
 };
 
 export type ModeResult =
-  | { status: "ok"; options: TripOption[] }
+  | { status: "ok"; options: TripOption[]; /** ISO time the data was fetched. */ fetchedAt: string }
   | { status: "unavailable" };

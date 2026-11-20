@@ -36,13 +36,13 @@ export async function searchBuses(
   ]);
   if (originId === null || destinationId === null) return { status: "unavailable" };
 
-const raw = await callMcpJson("mrbilit", "mb_search_buses", {
-  origin: originId,
-  destination: destinationId,
-  date,
-  sort: "cheapest",
-  limit: 30,
-});
+  const raw = await callMcpJson("mrbilit", "mb_search_buses", {
+    origin: originId,
+    destination: destinationId,
+    date,
+    sort: "cheapest",
+    limit: 30,
+  });
   const { buses } = BusSearchSchema.parse(raw);
 
   const options: TripOption[] = buses.map((b) => ({
@@ -59,5 +59,7 @@ const raw = await callMcpJson("mrbilit", "mb_search_buses", {
     tags: [...(b.vip ? ["VIP"] : []), ...(b.features ?? [])],
   }));
 
-  return options.length > 0 ? { status: "ok", options } : { status: "unavailable" };
+  // Stamped inside the cached function, so it is the real fetch time, not the render time.
+  const fetchedAt = new Date().toISOString();
+  return options.length > 0 ? { status: "ok", options, fetchedAt } : { status: "unavailable" };
 }

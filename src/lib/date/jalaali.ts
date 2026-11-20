@@ -59,3 +59,7 @@ export function formatJalali(
     timeZone: "UTC",
   }).format(isoToUtc(iso));
 }
+/** Whole days from `from` to `to` (both ISO dates). Negative when `to` is earlier. */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((isoToUtc(to).getTime() - isoToUtc(from).getTime()) / 86_400_000);
+}

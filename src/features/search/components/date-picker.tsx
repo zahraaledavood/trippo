@@ -20,6 +20,14 @@ type DatePickerProps = {
   /** Earliest ISO date the user can pick. */
   min?: string;
   onChange: (iso: string) => void;
+  /** "bare": no border or icon, for use inside a combined field. */
+  variant?: "boxed" | "bare";
+  /** Shorter date text ("۳۰ آبان") for tight fields. */
+  short?: boolean;
+  /** Extra text after the label, e.g. "3 nights". */
+  labelSuffix?: string;
+  /** Which edge the calendar aligns to. */
+  align?: "start" | "end";
 };
 
 const KNOWN_SATURDAY = "2026-11-14";
@@ -54,7 +62,16 @@ function getMonthView(iso: string, min?: string) {
   };
 }
 
-export function DatePicker({ label, value, min, onChange }: DatePickerProps) {
+export function DatePicker({
+  label,
+  value,
+  min,
+  onChange,
+  variant = "boxed",
+  short = false,
+  labelSuffix,
+  align = "start",
+}: DatePickerProps) {
   const t = useTranslations("datePicker");
   const locale = useLocale();
   const isRtl = locale === "fa";
@@ -149,13 +166,22 @@ export function DatePicker({ label, value, min, onChange }: DatePickerProps) {
         aria-expanded={isOpen}
         aria-controls={isOpen ? dialogId : undefined}
         onClick={() => (isOpen ? close() : open())}
-        className="flex w-full items-center gap-3 rounded-xl border border-line bg-white p-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink disabled:opacity-60"
+        className={
+          variant === "boxed"
+            ? "flex min-h-[68px] w-full items-center gap-3 rounded-2xl border border-ink/50 bg-white px-4 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info disabled:opacity-60"
+            : "flex min-h-[66px] w-full items-center gap-3 rounded-2xl px-4 text-start hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-info disabled:opacity-60"
+        }
       >
-        <CalendarDays aria-hidden className="size-5 shrink-0 text-muted" />
+        {variant === "boxed" && <CalendarDays aria-hidden className="size-5 shrink-0 text-muted" />}
         <span className="min-w-0 flex-1">
-          <span className="block text-xs text-muted">{label}</span>
-          <span className="block text-sm text-ink">
-            {value ? formatJalali(value, locale) : t("loading")}
+          <span className="block truncate text-xs text-muted">
+            {label}
+            {labelSuffix && `، ${labelSuffix}`}
+          </span>
+          <span className="block truncate text-[17px] font-bold text-ink">
+            {value
+              ? formatJalali(value, locale, short ? { day: "numeric", month: "long" } : undefined)
+              : t("loading")}
           </span>
         </span>
       </button>
@@ -172,7 +198,9 @@ export function DatePicker({ label, value, min, onChange }: DatePickerProps) {
               close();
             }
           }}
-          className="absolute start-0 top-full z-20 mt-1 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-white p-3 shadow-lg"
+          className={`absolute top-full z-30 mt-1 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-white p-3 shadow-lg ${
+            align === "start" ? "start-0" : "end-0"
+          }`}
         >
           <div className="mb-2 flex items-center justify-between gap-2">
             <button

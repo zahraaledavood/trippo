@@ -109,3 +109,35 @@ a {
     transform: translateY(0) rotate(-2deg);
   }
 }
+/* Trip budget receipt: perforated top and bottom edges, cut in the page colour. */
+.receipt {
+  position: relative;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgb(30 36 48 / 8%);
+}
+
+.receipt::before,
+.receipt::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 12px;
+  background: radial-gradient(circle at 8px 6px, var(--background) 5px, transparent 5.6px) 0 0 / 16px 12px
+    repeat-x;
+}
+
+.receipt::before {
+  top: -6px;
+}
+
+.receipt::after {
+  bottom: -6px;
+}
+
+/* Label ........ amount */
+.leader-dots {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted rgb(30 36 48 / 28%);
+  transform: translateY(-0.3em);
+}

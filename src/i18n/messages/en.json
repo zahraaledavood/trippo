@@ -7,7 +7,8 @@
     "currency": "Toman",
     "passenger": "Passenger",
     "passengers": "Passengers",
-    "version": "Beta version"
+    "version": "Beta version",
+    "close": "Close"
   },
   "navigation": {
     "search": "Search trips",
@@ -112,7 +113,8 @@
     "budgetTotal": "Total",
     "budgetRemove": "Remove from budget",
     "budgetView": "View budget",
-    "budgetNote": "Nothing is booked. Prices can change."
+    "budgetNote": "Nothing is booked. Prices can change.",
+    "swapCities": "Swap origin and destination"
   },
   "datePicker": {
     "loading": "…",
@@ -120,7 +122,215 @@
     "prevMonth": "Previous month",
     "nextMonth": "Next month"
   },
+  "landing": {
+    "titleLine1": "See the full cost",
+    "titleLine2": "before you book",
+    "subtitle": "Enter a route and a date, compare trip options with prices in Toman, and see the total right away.",
+    "searchTitle": "Where are you going?",
+    "ledgerTitle": "Every cost is one row",
+    "ledgerIntro": "Active rows already show real prices. We add the others step by step.",
+    "statusActive": "Live",
+    "statusSoon": "Soon",
+    "costs": {
+      "bus": {
+        "name": "Bus",
+        "detail": "Price per seat, departure and arrival time"
+      },
+      "car": {
+        "name": "Taxi / ride-hailing",
+        "detail": "Price for the whole car, up to 4 passengers"
+      },
+      "train": {
+        "name": "Train",
+        "detail": "Price per person"
+      },
+      "flight": {
+        "name": "Flight",
+        "detail": "Price per adult"
+      },
+      "stay": {
+        "name": "Stay",
+        "detail": "Price per night"
+      }
+    },
+    "routesTitle": "Popular routes",
+    "footerNote": "Prices come from the provider sites and can change. Nothing is booked in this version.",
+    "slip": {
+      "title": "Trip budget",
+      "stamp": "Sample",
+      "groupLabel": "Sample route",
+      "city": {
+        "tehran": "Tehran",
+        "shiraz": "Shiraz",
+        "mashhad": "Mashhad"
+      },
+      "transport": "{provider} bus",
+      "timeRange": "{from} to {to}",
+      "perSeat": "Toman, per seat",
+      "lodging": "Stay: not added yet",
+      "totalLabel": "Total, without stay",
+      "toman": "Toman",
+      "note": "Cheapest bus from a live search. Prices change every day."
+    }
+  },
   "footer": {
     "disclaimer": "Prices are collected from provider websites and may change. Booking is not available in this version."
+  },
+  "estimate": {
+    "toman": "Toman",
+    "loadError": "Could not get the estimate. Try again in a few minutes.",
+    "nothingSelected": "Nothing is selected to estimate. Edit the trip and choose transport, a stay or other costs.",
+    "form": {
+      "travelers": "Travelers",
+      "travelersValue": "{count, plural, one {# traveler} other {# travelers}}",
+      "nightsValue": "{count, plural, =0 {day trip} one {# night} other {# nights}}",
+      "decrease": "Fewer",
+      "increase": "More",
+      "roundTrip": "round trip",
+      "oneWay": "one way",
+      "returnDate": "Return",
+      "endDate": "Trip ends",
+      "includeReturn": "Include the return ticket",
+      "stayDayTrip": "A day trip needs no stay",
+      "nothingSelected": "Choose at least one transport, stay or other cost.",
+      "noneSelected": "None",
+      "whatToCount": "What should we count?",
+      "confirm": "Done",
+      "submit": "Estimate cost"
+    },
+    "mode": {
+      "flight": "Flight",
+      "bus": "Bus",
+      "train": "Train",
+      "taxi": "Taxi"
+    },
+    "stay": {
+      "hotel": "Hotel",
+      "villa": "Villa",
+      "guesthouse": "Guesthouse"
+    },
+    "extra": {
+      "food": "Food",
+      "localTransport": "Getting around",
+      "activities": "Activities"
+    },
+    "group": {
+      "transport": "Transport",
+      "stay": "Stay",
+      "extras": "Other costs"
+    },
+    "source": {
+      "live": "Live prices",
+      "user": "You enter the amount",
+      "none": "No price source yet",
+      "userGroup": "No price source. You enter a daily amount on the results page.",
+      "onlySome": "Only {options} has live prices for now. The rest show without numbers.",
+      "noneGroup": "No price source is connected yet, so this shows without numbers."
+    },
+    "receipt": {
+      "title": "Estimated trip budget",
+      "titleWithout": "Estimated trip budget, without {groups}",
+      "subtitle": "{route}, {travelers, plural, one {# traveler} other {# travelers}}, {nights, plural, =0 {day trip} one {# night} other {# nights}}",
+      "min": "Minimum",
+      "max": "Maximum",
+      "noTotal": "No part of this trip has a price yet. Try another date, or enter amounts for other costs.",
+      "noData": "No data",
+      "notEntered": "Not entered",
+      "partial": "This total is incomplete: {groups} not included.",
+      "note": "Trippo books nothing. You buy on the provider's site, where the price may differ.",
+      "calculatedAt": "Calculated at {time}",
+      "details": "Details"
+    },
+    "tabs": {
+      "label": "Cost categories",
+      "overall": "Whole trip",
+      "partialRange": "Partial, {range}",
+      "enterYourOwn": "Your own amounts",
+      "noSource": "No price source"
+    },
+    "rule": {
+      "transport": "Prices are for {travelers, plural, one {# traveler} other {# travelers}}, {round, select, yes {round trip} other {one way}}. You take one of these, so the range runs from the cheapest to the most expensive.",
+      "stay": "Prices are for {travelers, plural, one {# traveler} other {# travelers}} and {nights, plural, one {# night} other {# nights}}. You pick one of these.",
+      "extras": "Each of these is added to the total."
+    },
+    "quote": {
+      "buy": "Buy on {provider}",
+      "book": "Book on {provider}",
+      "newTab": "(opens the provider's site in a new tab)",
+      "to": " to ",
+      "durationBoth": "{hours, number} h {minutes, number} min",
+      "durationHours": "{count, number} h",
+      "durationMinutes": "{count, number} min",
+      "liveFrom": "Live prices from {provider}",
+      "updatedAt": "Updated {time}",
+      "showAll": "Show all {count, number} {option} options",
+      "showFewer": "Show fewer"
+    },
+    "basis": {
+      "per-person-leg": "Per person, one way",
+      "per-vehicle-leg": "Per car, one way",
+      "per-unit-night": "Per unit, per night",
+      "per-person-day": "Per person, per day"
+    },
+    "columns": {
+      "operator": "Operator",
+      "times": "Departs and arrives",
+      "stayName": "Place",
+      "details": "Details",
+      "tripTotal": "Whole trip"
+    },
+    "state": {
+      "empty": "No {option} prices found for this date.",
+      "error": "Could not reach the provider. Try again in a few minutes.",
+      "unavailable": "No price source is connected for {option} yet, so it is not in the total."
+    },
+    "overall": {
+      "title": "Where this estimate comes from",
+      "intro": "Each row is built only from prices we actually retrieved or amounts you entered. Rows without data are left out of the total.",
+      "total": "Counted total",
+      "partial": "Incomplete: rows without data are not included.",
+      "complete": "Everything you selected is included.",
+      "returnNote": "The return ticket is priced at the outbound fare."
+    },
+    "how": {
+      "transport": "Cheapest to most expensive option, {travelers, plural, one {# traveler} other {# travelers}}, {round, select, yes {round trip} other {one way}}.",
+      "stay": "Cheapest to most expensive option, {nights, plural, one {# night} other {# nights}}.",
+      "extras": "Your daily amounts × {travelers, number} travelers × {days, number} days.",
+      "partial": "Some options have no data.",
+      "missing": {
+        "transport": "No prices are available for the options you chose.",
+        "stay": "No stay price source is connected yet.",
+        "extras": "You have not entered any amounts yet."
+      }
+    },
+    "extras": {
+      "title": "Other costs, in your own amounts",
+      "intro": "We have no price source for these and we don't guess. If you like, enter a daily amount per person and it is added to the total.",
+      "placeholder": "Daily amount per person",
+      "multiplier": "× {travelers, number} × {days, number} days",
+      "multiplierNote": "Each amount is counted × {travelers, number} travelers × {days, number} days.",
+      "updating": "Updating the total…"
+    },
+    "dock": {
+      "close": "Close budget details",
+      "show": "Show budget details",
+      "hide": "Hide budget details"
+    },
+    "edit": {
+      "title": "Edit trip",
+      "short": "Edit",
+      "route": "Route",
+      "dates": "Dates",
+      "note": "Only buses have live prices for now. Other options show without numbers.",
+      "cancel": "Cancel",
+      "submit": "Update estimate"
+    },
+    "tripBar": {
+      "route": "{origin} to {destination}",
+      "dates": "{start} to {end}"
+    }
+  },
+  "pwa": {
+    "offline": "You are offline. Prices on screen may be out of date."
   }
 }

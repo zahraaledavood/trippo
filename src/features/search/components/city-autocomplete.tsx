@@ -14,6 +14,8 @@ type CityAutocompleteProps = {
   icon?: ReactNode;
   value: City | null;
   onChange: (city: City | null) => void;
+  /** "bare": no border, for use inside a combined field. */
+  variant?: "boxed" | "bare";
 };
 
 export function CityAutocomplete({
@@ -22,6 +24,7 @@ export function CityAutocomplete({
   icon,
   value,
   onChange,
+  variant = "boxed",
 }: CityAutocompleteProps) {
   const t = useTranslations("search");
   const listboxId = useId();
@@ -66,7 +69,13 @@ export function CityAutocomplete({
 
   return (
     <div className="relative">
-      <label className="flex items-center gap-3 rounded-xl border border-line p-3 focus-within:ring-2 focus-within:ring-ink">
+      <label
+        className={
+          variant === "boxed"
+            ? "flex min-h-[68px] items-center gap-3 rounded-2xl border border-ink/50 bg-white px-4 focus-within:ring-2 focus-within:ring-info"
+            : "flex min-h-[60px] items-center gap-3 rounded-2xl px-4 focus-within:ring-2 focus-within:ring-inset focus-within:ring-info md:min-h-[66px]"
+        }
+      >
         {icon}
         <span className="min-w-0 flex-1">
           <span className="block text-xs text-muted">{label}</span>
@@ -79,7 +88,7 @@ export function CityAutocomplete({
               showList ? `${listboxId}-${activeIndex}` : undefined
             }
             autoComplete="off"
-            className="w-full bg-transparent text-sm outline-none placeholder:text-muted"
+            className="w-full bg-transparent text-[17px] font-bold outline-none placeholder:font-normal placeholder:text-muted"
             value={value?.name ?? query}
             placeholder={placeholder ?? t("cityPlaceholder")}
             onFocus={(event) => {
@@ -105,7 +114,7 @@ export function CityAutocomplete({
           role="listbox"
           aria-label={hasQuery ? label : t("popularCities")}
           onMouseDown={(event) => event.preventDefault()}
-          className="absolute inset-x-0 top-full z-10 mt-1 max-h-80 overflow-y-auto rounded-xl border border-line bg-white py-1 shadow-lg"
+          className="absolute inset-x-0 top-full z-30 mt-1 max-h-80 overflow-y-auto rounded-xl border border-line bg-white py-1 shadow-lg"
         >
           {!hasQuery && (
             <li
@@ -139,7 +148,7 @@ export function CityAutocomplete({
       {showEmpty && (
         <p
           role="status"
-          className="absolute inset-x-0 top-full z-10 mt-1 rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink/70 shadow-lg"
+          className="absolute inset-x-0 top-full z-30 mt-1 rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink/70 shadow-lg"
         >
           {t("noResults")}
         </p>
