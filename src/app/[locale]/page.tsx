@@ -1,4 +1,4 @@
-import { ArrowLeft, BedDouble, Bus, Car, Plane, TrainFront } from "lucide-react";
+import { ArrowLeft, BedDouble, Bus, Car, Plane, TrainFront, Ellipsis } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { SiteHeader } from "@/components/site-header";
@@ -14,6 +14,7 @@ const COSTS: ReadonlyArray<{ id: string; Icon: LucideIcon; status: "live" | "soo
   { id: "train", Icon: TrainFront, status: "soon" },
   { id: "flight", Icon: Plane, status: "soon" },
   { id: "stay", Icon: BedDouble, status: "soon" },
+  { id: "other", Icon: Ellipsis, status: "soon" },
 ];
 
 export const instant = false;

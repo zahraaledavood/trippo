@@ -151,6 +151,10 @@
       "stay": {
         "name": "Stay",
         "detail": "Price per night"
+      },
+      "other": {
+        "name": "Other cost",
+        "detail": "Food, local transport, activities and more"
       }
     },
     "routesTitle": "Popular routes",
