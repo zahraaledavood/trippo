@@ -1,6 +1,7 @@
 import { AlertTriangle, ChevronDown, ExternalLink, Info } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { formatFetchTime, moneyFormatter } from "@/features/estimate/components/format";
+import { VillaPanel } from "@/features/estimate/components/villa-panel";
 import { OPTION_ICONS } from "@/features/estimate/option-icons";
 import {
   optionGroup,
@@ -97,7 +98,15 @@ async function QuoteRow({ priced, isStay }: { priced: PricedQuote; isStay: boole
   );
 }
 
-async function OptionSection({ estimate, showHeader }: { estimate: OptionEstimate; showHeader: boolean }) {
+async function OptionSection({
+  estimate,
+  query,
+  showHeader,
+}: {
+  estimate: OptionEstimate;
+  query: TripQuery;
+  showHeader: boolean;
+}) {
   const [t, locale] = await Promise.all([getTranslations("estimate"), getLocale()]);
   const money = moneyFormatter(locale);
   const Icon = OPTION_ICONS[estimate.option];
@@ -123,6 +132,34 @@ async function OptionSection({ estimate, showHeader }: { estimate: OptionEstimat
           <StateIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
           {t(`state.${estimate.state}`, { option: name })}
         </p>
+      </section>
+    );
+  }
+
+  // Stays: villas have specialized card view
+  if (estimate.option === "stay:villa") {
+    return (
+      <section aria-labelledby={headingId} className="border-t border-line pt-5 first:border-t-0 first:pt-0">
+        <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Icon aria-hidden className="size-5 shrink-0" />
+          <h3 id={headingId} className="text-[17px] font-extrabold">
+            {name}
+          </h3>
+          {first?.kind === "live" && (
+            <p className="text-[13px] font-semibold text-info">{t("quote.liveFrom", { provider: first.provider })}</p>
+          )}
+          {first?.fetchedAt && (
+            <p className="text-[13px] text-muted">
+              {t("quote.updatedAt", { time: formatFetchTime(first.fetchedAt, locale) })}
+            </p>
+          )}
+          {estimate.range && (
+            <p className="ms-auto text-[15px] font-extrabold tabular-nums">
+              {money.range(estimate.range)} {t("toman")}
+            </p>
+          )}
+        </div>
+        <VillaPanel estimate={estimate} query={query} />
       </section>
     );
   }
@@ -196,7 +233,12 @@ export async function OptionPanel({ group, query }: { group: GroupEstimate; quer
       </p>
       <div className="space-y-5">
         {ordered.map((option, index) => (
-          <OptionSection key={option.option} estimate={option} showHeader={index === 0 || option.state === "ok"} />
+          <OptionSection
+            key={option.option}
+            estimate={option}
+            query={query}
+            showHeader={index === 0 || option.state === "ok"}
+          />
         ))}
       </div>
     </div>

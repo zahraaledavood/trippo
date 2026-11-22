@@ -2,6 +2,7 @@ import "server-only";
 import { calculateEstimate, selectedOptions } from "@/features/estimate/calc";
 import type { PriceProvider, ProviderContext } from "@/features/estimate/server/provider";
 import { mrbilitProvider } from "@/features/estimate/server/providers/mrbilit";
+import { staysProviders } from "@/features/estimate/server/providers/stays";
 import { userAmountsProvider } from "@/features/estimate/server/providers/user-amounts";
 import type { OptionId, OptionResult, TripEstimate, TripQuery } from "@/features/estimate/types";
 import { getCityById } from "@/features/search/utils/search-cities";
@@ -11,7 +12,7 @@ import { getCityById } from "@/features/search/utils/search-cities";
  * Only real sources belong here: no mock, sample or made-up prices. An option without a
  * source is reported as "unavailable" and left out of the total.
  */
-const PROVIDERS: PriceProvider[] = [mrbilitProvider, userAmountsProvider];
+const PROVIDERS: PriceProvider[] = [mrbilitProvider, ...staysProviders, userAmountsProvider];
 
 /** A slow provider must not hold the whole page hostage. */
 const PROVIDER_TIMEOUT_MS = 25_000;

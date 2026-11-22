@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { ExploreCheapestButton } from "@/features/estimate/components/explore-cheapest-button";
 import { formatFetchTime, moneyFormatter } from "@/features/estimate/components/format";
 import type { GroupEstimate, TripEstimate } from "@/features/estimate/types";
 
@@ -40,6 +41,9 @@ export async function ReceiptBody({ estimate, showTotals = true }: { estimate: T
             <Leader strong label={t("receipt.min")} value={money.one(total.min)} />
             <Leader strong label={t("receipt.max")} value={money.one(total.max)} />
             <p className="text-end text-xs text-muted">{t("toman")}</p>
+            <div className="pt-2">
+              <ExploreCheapestButton estimate={estimate} />
+            </div>
           </div>
         ) : (
           <p className="text-sm leading-7 text-muted">{t("receipt.noTotal")}</p>

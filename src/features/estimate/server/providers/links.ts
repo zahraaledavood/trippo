@@ -11,6 +11,9 @@ export const PROVIDER_LINKS = {
   alibabaBus: "https://www.alibaba.ir/bus-ticket",
   alibabaFlight: "https://www.alibaba.ir/",
   alibabaTrain: "https://www.alibaba.ir/train-ticket",
+  alibabaStay: "https://www.alibaba.ir/accommodation",
+  jabamaVilla: "https://www.jabama.com/",
+  otaghakVilla: "https://www.otaghak.com/",
   snappfood: "https://snappfood.ir/",
   tiwall: "https://www.tiwall.com/",
 } as const;

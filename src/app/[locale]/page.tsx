@@ -13,7 +13,7 @@ const COSTS: ReadonlyArray<{ id: string; Icon: LucideIcon; status: "live" | "soo
   { id: "car", Icon: Car, status: "soon" },
   { id: "train", Icon: TrainFront, status: "soon" },
   { id: "flight", Icon: Plane, status: "soon" },
-  { id: "stay", Icon: BedDouble, status: "soon" },
+  { id: "stay", Icon: BedDouble, status: "live" },
   { id: "other", Icon: Ellipsis, status: "soon" },
 ];
 

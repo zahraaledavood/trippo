@@ -1,7 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { daysFor } from "@/features/estimate/calc";
+import { ExploreCheapestButton } from "@/features/estimate/components/explore-cheapest-button";
 import { moneyFormatter } from "@/features/estimate/components/format";
 import { missingWordKey } from "@/features/estimate/components/receipt";
-import { daysFor } from "@/features/estimate/calc";
 import type { TripEstimate } from "@/features/estimate/types";
 
 const LEDGER_ROW =
@@ -43,17 +44,22 @@ export async function OverallPanel({ estimate }: { estimate: TripEstimate }) {
           </li>
         ))}
         <li className={`${LEDGER_ROW} border-t-2 border-ink`}>
-          <strong className="text-[17px]">{t("overall.total")}</strong>
+          <div className="flex flex-col gap-1">
+            <strong className="text-[17px]">{t("overall.total")}</strong>
+          </div>
           <span className="text-end text-lg font-black tabular-nums md:order-last">
             {estimate.total ? `${money.range(estimate.total)} ${t("toman")}` : t("receipt.noData")}
           </span>
-          <span className="col-span-2 text-sm text-muted md:col-span-1">
-            {estimate.total === null
-              ? t("receipt.noTotal")
-              : missing > 0
-                ? t("overall.partial")
-                : t("overall.complete")}
-          </span>
+          <div className="col-span-2 flex flex-wrap items-center justify-between gap-3 md:col-span-1">
+            <span className="text-sm text-muted">
+              {estimate.total === null
+                ? t("receipt.noTotal")
+                : missing > 0
+                  ? t("overall.partial")
+                  : t("overall.complete")}
+            </span>
+            {estimate.total && <ExploreCheapestButton estimate={estimate} variant="compact" />}
+          </div>
         </li>
       </ul>
 

@@ -9,6 +9,12 @@ import type { OptionId } from "@/features/estimate/types";
  */
 export const OPTION_SOURCES: Partial<Record<OptionId, { kind: "live" | "user"; provider?: string }>> = {
   "transport:bus": { kind: "live", provider: "MrBilit" },
+  "transport:flight": { kind: "live", provider: "MrBilit" },
+  "transport:train": { kind: "live", provider: "MrBilit" },
+  "transport:taxi": { kind: "live", provider: "MrBilit" },
+  "stay:hotel": { kind: "live", provider: "MrBilit" },
+  "stay:villa": { kind: "live", provider: "Jabama, Otaghak" },
+  "stay:guesthouse": { kind: "live", provider: "Jabama, Otaghak" },
   "extra:food": { kind: "user" },
   "extra:localTransport": { kind: "user" },
   "extra:activities": { kind: "user" },
