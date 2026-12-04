@@ -1,64 +1,108 @@
-# Trippo — travel cost estimator
+Trippo — Travel Budget Planner
 
-Estimate the minimum and maximum cost of a trip (transport, stay, daily costs), see where
-every price comes from, and continue to the provider's own site to book. Trippo never books.
 
-```bash
-npm run dev          # http://localhost:3000
-npm test             # pricing logic unit tests (vitest)
-npm run build        # production build (PWA service worker is active only in production)
-npm run build:icons  # regenerate PWA icons in public/icons
-```
+Calculate your total trip cost before you leave.
 
-## How an estimate is made
+Trippo is a modern travel budget planner built with Next.js that helps travelers estimate and compare end-to-end trip expenses—combining transportation, accommodation, and daily extras in one place.
 
-```
-URL (/search?from&to&date&nights&travelers&round&modes&stays&extras&own_<extra>)
-  └─ search-params.ts        parse + validate → TripQuery
-      └─ get-estimate.ts     in-process service, or ESTIMATE_API_URL if set
-          └─ estimate-service.ts   asks every provider for every selected option
-              ├─ providers/mrbilit-bus.ts    LIVE (MrBilit MCP)
-              └─ providers/user-amounts.ts   USER (daily amounts the user typed in)
-          └─ calc.ts         pure pricing → TripEstimate (JSON)
-  └─ components/*            render only; no pricing logic in React
-```
+<img width="1642" height="940" alt="Screenshot 2026-12-04 at 8 09 57 PM" src="https://github.com/user-attachments/assets/74f16ca7-e5b2-4e09-9c45-1f2255462ce6" />
 
-All of it lives in `src/features/estimate/`.
+Overview
 
-**Pricing rules** (`calc.ts`):
+Planning a trip often means juggling multiple websites just to figure out how much the whole journey will cost. Trippo simplifies pre-trip budgeting by letting users enter their origin, destination, travel dates, and group size to compare transportation and stay options and see a clear total cost estimate up front.
 
-- Transport and stay options are alternatives, so their range runs from the cheapest to the most expensive quote.
-- Extras are added together.
-- Seats are priced per person per leg, and cars per vehicle per leg.
-- Rooms and villas are priced per unit per night, with the unit count rounded up by capacity.
-- Daily costs are priced per person for nights + 1 days.
-- Missing data is reported, never counted as zero.
+Features
 
-**No made-up prices.** Only real sources are registered. An option with no source is
-`unavailable` and is left out of the total, and the UI says so ("no price source yet").
-Other costs (food, getting around, activities) have no source, so users may type their
-own daily amount per person (`own_food=…` in the URL); those quotes have `kind: "user"`.
-Live quotes show their provider and `fetchedAt`.
+- End-to-End Trip Cost Estimation: Select origin and destination cities (with one-click swap), departure and return dates with automatic night calculation, and number of travelers.
+- Customizable Expense Categories: Filter and combine costs across:
+    - Transportation: Bus, train, and other transit options
+    - Accommodation: Hotels and lodging choices
+    - Other Expenses: Optional dining and miscellaneous trip costs
+- Interactive Sample Budget Preview: Explore realistic sample trip breakdowns (such as Tehran → Shiraz or Mashhad) showing route details, schedules, per-seat pricing, and estimated totals before running a custom search.
+- Localized & RTL-First Experience: Built with right-to-left (RTL) layout support, Persian (fa) locale routing, Jalali calendar dates, and Iranian Toman currency formatting.
+- Clean, Accessible Interface: Minimal, high-contrast UI focused on fast input and clear cost summaries.
 
-## Adding a real provider
+Tech Stack
 
-1. Create `src/features/estimate/server/providers/<name>.ts` implementing `PriceProvider`.
-2. Register it in `estimate-service.ts` and list the option in `sources.ts` (the search UI
-   uses it to say which options have live prices).
-3. Put the outbound link rules in `providers/links.ts`.
+Adjust the items below if your repository uses different styling, state management, or data-fetching libraries.
 
-## Moving to a Python backend
+- Framework: Next.js (App Router)
+- UI Library: React
+- Language: TypeScript
+- Styling: Tailwind CSS
+- Internationalization: Locale-based routing (/fa) with RTL & Jalali calendar support
 
-`GET /api/estimate` is the reference contract: it takes the same query string and returns a
-`TripEstimate` (see `types.ts`). Implement that endpoint in Python, then set
-`ESTIMATE_API_URL=https://…/estimate`. `get-estimate.ts` forwards the request, and the UI
-does not change. `calc.test.ts` doubles as a spec for the port.
+Getting Started
 
-## PWA
+Prerequisites
 
-- The manifest is in `src/app/manifest.ts` and the icons are in `public/icons`.
-- The service worker is `public/sw.js`, with the offline page in `public/offline.html`.
-- Static assets are cache-first. The home page is network-first and is cached for offline use.
-- Search results and `/api/*` are **never cached**, so prices cannot go stale silently.
-  Offline, the user gets the offline page instead, and a banner warns that prices on
-  screen may be out of date.
+- Node.js 18.x or higher
+- npm, pnpm, or yarn
+
+Installation
+
+1. Clone the repository:
+
+1. git clone https://github.com/zahraaledavood/trippo.git
+2. cd trippo
+
+2. Install dependencies:
+
+2. npm install
+3. # or
+4. pnpm install
+5. # or
+6. yarn install
+
+3. Configure environment variables (if applicable):
+
+3. cp .env.example .env.local
+
+3. Update .env.local with any required API keys or service URLs.
+
+4. Start the development server:
+
+4. npm run dev
+
+5. Open http://localhost:3000/fa in your browser.
+
+Available Scripts
+Command	Description
+npm run dev	Starts the local development server
+npm run build	Creates an optimized production build
+npm run start	Runs the compiled production server
+npm run lint	Lints the codebase for errors and style issues
+
+Project Structure
+
+trippo/
+├── public/              # Static assets (icons, images, fonts)
+├── src/
+│   ├── app/
+│   │   └── [locale]/    # Localized routes (e.g., /fa)
+│   ├── components/      # Reusable UI components (search bar, budget card, pickers)
+│   ├── lib/             # Utilities, currency/date formatters, API helpers
+│   └── types/           # TypeScript interfaces and data models
+├── next.config.*        # Next.js configuration
+└── package.json
+
+Roadmap
+
+- [ ] Live pricing integration for transit (bus, train, flight) and hotel providers
+- [ ] Multi-language support (English /en alongside Persian /fa)
+- [ ] Detailed daily itinerary and food/activity cost breakdown
+- [ ] Shareable and exportable trip budget summaries
+
+Contributing
+
+Contributions are welcome. To contribute:
+
+1. Fork the repository.
+2. Create a feature branch (git checkout -b feature/your-feature).
+3. Commit your changes (git commit -m "Add your feature").
+4. Push to the branch (git push origin feature/your-feature).
+5. Open a Pull Request.
+
+License
+
+This project is licensed under the MIT License. See the LICENSE file for details.
