@@ -24,7 +24,7 @@ export async function EstimateResults({ query, routeLabel }: EstimateResultsProp
   try {
     estimate = await getEstimate(query);
   } catch (error) {
-    console.error("[estimate-results]", error);
+    console.warn("[estimate-results]", error instanceof Error ? error.message : error);
     return (
       <p role="alert" className="mt-6 rounded-2xl bg-white p-5 text-muted">
         {t("loadError")}

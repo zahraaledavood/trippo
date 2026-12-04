@@ -42,7 +42,11 @@ async function collectOption(option: OptionId, context: ProviderContext): Promis
   );
 
   settled.forEach((s, i) => {
-    if (s.status === "rejected") console.error(`[estimate] ${providers[i].id} ${option}`, s.reason);
+    if (s.status === "rejected") {
+      // console.warn (not console.error) so handled upstream timeouts do not trigger Next.js's Console Error overlay in RSC.
+      const reason = s.reason instanceof Error ? s.reason.message : String(s.reason);
+      console.warn(`[estimate] ${providers[i].id} ${option}: ${reason}`);
+    }
   });
 
   const quotes = settled.flatMap((s) => (s.status === "fulfilled" ? s.value : []));

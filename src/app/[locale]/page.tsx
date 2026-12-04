@@ -10,9 +10,9 @@ import { Link } from "@/i18n/navigation";
 // "live": a real provider is connected. "soon": no source yet, so no prices are shown.
 const COSTS: ReadonlyArray<{ id: string; Icon: LucideIcon; status: "live" | "soon" }> = [
   { id: "bus", Icon: Bus, status: "live" },
-  { id: "car", Icon: Car, status: "soon" },
-  { id: "train", Icon: TrainFront, status: "soon" },
-  { id: "flight", Icon: Plane, status: "soon" },
+  { id: "car", Icon: Car, status: "live" },
+  { id: "train", Icon: TrainFront, status: "live" },
+  { id: "flight", Icon: Plane, status: "live" },
   { id: "stay", Icon: BedDouble, status: "live" },
   { id: "other", Icon: Ellipsis, status: "soon" },
 ];
